@@ -32,7 +32,7 @@ int verificarPrioridade(int v, int i){
 int iniciarS(int id){
     pthread_mutex_lock(&mutex);
     
-    if(cont >= QTD){
+    if(cont >= QTD || ticketAtual > QTD){
         pthread_mutex_unlock(&mutex);
         return 0;
     }
